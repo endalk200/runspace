@@ -1,0 +1,97 @@
+{
+  "workspace": "carter-household",
+  "client": "David & Priya Carter",
+  "generated_at": "2026-06-08T06:00:00Z",
+  "generated_by": "runspace-materializer v0.1 (simulated)",
+  "description": "Materialized working copy of the Carter household relationship. Not the system of record. Rebuilt nightly from canonical systems.",
+  "files": [
+    {
+      "path": "client/profile.json",
+      "source_system": "crm:lighthouse-advisorhub",
+      "synced_at": "2026-01-15T18:22:00Z",
+      "sensitivity": "confidential",
+      "notes": "Structured profile from onboarding. Field-level updates after 2026-01-15 may not be reflected; verify against newer primary sources."
+    },
+    {
+      "path": "client/household.json",
+      "source_system": "crm:lighthouse-advisorhub",
+      "synced_at": "2026-05-30T18:22:00Z",
+      "sensitivity": "confidential"
+    },
+    {
+      "path": "client/accounts.json",
+      "source_system": "custodian:apex-feed",
+      "synced_at": "2026-06-01T05:10:00Z",
+      "sensitivity": "restricted"
+    },
+    {
+      "path": "emails/2026-01-20-onboarding-follow-up.md",
+      "source_system": "email:gmail-connector",
+      "synced_at": "2026-01-20T21:04:00Z",
+      "sensitivity": "internal"
+    },
+    {
+      "path": "emails/2026-04-02-college-funding-question.md",
+      "source_system": "email:gmail-connector",
+      "synced_at": "2026-04-02T15:41:00Z",
+      "sensitivity": "internal"
+    },
+    {
+      "path": "emails/2026-05-20-post-review-follow-up.md",
+      "source_system": "email:gmail-connector",
+      "synced_at": "2026-05-20T19:12:00Z",
+      "sensitivity": "internal"
+    },
+    {
+      "path": "transcripts/2026-02-10-onboarding-meeting.md",
+      "source_system": "meetings:zoom-recorder",
+      "synced_at": "2026-02-10T22:30:00Z",
+      "sensitivity": "confidential"
+    },
+    {
+      "path": "transcripts/2026-05-12-spring-review.md",
+      "source_system": "meetings:zoom-recorder",
+      "synced_at": "2026-05-12T21:55:00Z",
+      "sensitivity": "confidential"
+    },
+    {
+      "path": "notes/2026-05-12-spring-review-notes.md",
+      "source_system": "crm:lighthouse-advisorhub",
+      "synced_at": "2026-05-13T14:02:00Z",
+      "sensitivity": "internal"
+    },
+    {
+      "path": "documents/2026-03-15-estate-plan-summary.md",
+      "source_system": "docs:vault-summarizer",
+      "synced_at": "2026-03-15T11:00:00Z",
+      "sensitivity": "restricted",
+      "notes": "AI-generated summary of estate documents on file. Summaries can omit detail; consult originals for legal questions."
+    },
+    {
+      "path": "documents/2026-05-31-account-statements-summary.md",
+      "source_system": "docs:vault-summarizer",
+      "synced_at": "2026-06-01T05:30:00Z",
+      "sensitivity": "restricted"
+    },
+    {
+      "path": "tasks/open-tasks.md",
+      "source_system": "crm:lighthouse-advisorhub",
+      "synced_at": "2026-06-05T16:45:00Z",
+      "sensitivity": "internal"
+    },
+    {
+      "path": "memory/durable/2026-02-15-communication-preferences.md",
+      "source_system": "runspace:memory-store",
+      "synced_at": "2026-02-15T10:00:00Z",
+      "sensitivity": "internal",
+      "notes": "Reviewed and approved by S. Reyes on 2026-02-15."
+    },
+    {
+      "path": "memory/durable/2026-02-15-risk-profile.md",
+      "source_system": "runspace:memory-store",
+      "synced_at": "2026-02-15T10:00:00Z",
+      "sensitivity": "internal",
+      "notes": "Reviewed and approved by S. Reyes on 2026-02-15."
+    }
+  ]
+}

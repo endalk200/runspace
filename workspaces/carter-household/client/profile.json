@@ -1,0 +1,34 @@
+{
+  "client_id": "CH-20418",
+  "household_name": "Carter Household",
+  "primary_contacts": [
+    {
+      "name": "David Carter",
+      "date_of_birth": "1984-03-22",
+      "occupation": "Engineering Manager",
+      "employer": "Northwind Logistics",
+      "email": "david.carter@example.com",
+      "phone": "+1-503-555-0142"
+    },
+    {
+      "name": "Priya Carter",
+      "date_of_birth": "1986-09-08",
+      "occupation": "Regulatory Affairs Director",
+      "employer": "Helix Pharmaceuticals",
+      "email": "priya.carter@example.com",
+      "phone": "+1-503-555-0187"
+    }
+  ],
+  "advisor": "Samantha Reyes",
+  "firm": "Lighthouse Wealth Partners",
+  "client_since": "2026-01-12",
+  "risk_tolerance": "growth",
+  "risk_questionnaire_score": 72,
+  "risk_questionnaire_date": "2026-01-14",
+  "investment_objective": "long-term capital appreciation",
+  "time_horizon_years": 25,
+  "annual_household_income_usd": 412000,
+  "tax_filing_status": "married_filing_jointly",
+  "state_of_residence": "OR",
+  "notes": "Profile captured at onboarding 2026-01. Employer field for Priya reflects status at sync time."
+}

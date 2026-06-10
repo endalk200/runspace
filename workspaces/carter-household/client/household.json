@@ -1,0 +1,21 @@
+{
+  "household_id": "CH-20418",
+  "members": [
+    { "name": "David Carter", "role": "spouse", "date_of_birth": "1984-03-22" },
+    { "name": "Priya Carter", "role": "spouse", "date_of_birth": "1986-09-08" },
+    { "name": "Maya Carter", "role": "dependent", "date_of_birth": "2019-06-14", "notes": "Daughter. 529 beneficiary." },
+    { "name": "Leo Carter", "role": "dependent", "date_of_birth": "2022-11-03", "notes": "Son. No 529 opened yet." }
+  ],
+  "extended_relationships": [
+    { "name": "Anika Sharma", "relation": "Priya's sister", "notes": "Named guardian for minor children in 2021 wills. Lives in Seattle, WA." },
+    { "name": "Raymond Carter", "relation": "David's uncle", "notes": "Deceased 2026-03. Estate in probate." },
+    { "name": "Tom Okafor", "relation": "CPA", "notes": "Prepares household tax returns. Okafor & Associates, Portland OR." }
+  ],
+  "residence": {
+    "address": "4172 SE Woodward St, Portland, OR 97202",
+    "ownership": "owned",
+    "mortgage_balance_usd": 318000,
+    "mortgage_rate_pct": 2.875,
+    "mortgage_lender": "First Cascade Bank"
+  }
+}

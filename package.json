@@ -1,0 +1,21 @@
+{
+  "name": "runspace",
+  "version": "0.1.0",
+  "description": "An experiment in giving AI agents a concrete working environment for client-specific knowledge.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "agent": "bun run src/cli.ts",
+    "eval": "bun run evals/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.69",
+    "ai": "^6.0.199",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.0"
+  }
+}

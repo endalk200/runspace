@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-06-01",
+  "custodian_feed": "apex",
+  "accounts": [
+    {
+      "account_id": "APX-88341",
+      "title": "David & Priya Carter JTWROS",
+      "type": "joint_brokerage",
+      "balance_usd": 412384.55,
+      "managed": true
+    },
+    {
+      "account_id": "APX-88342",
+      "title": "David Carter 401(k) (Northwind Logistics)",
+      "type": "401k",
+      "balance_usd": 268512.19,
+      "managed": false,
+      "notes": "Held away at Fidelity; advisor provides allocation guidance only."
+    },
+    {
+      "account_id": "APX-88343",
+      "title": "Priya Carter Roth IRA",
+      "type": "roth_ira",
+      "balance_usd": 87203.40,
+      "managed": true
+    },
+    {
+      "account_id": "APX-88344",
+      "title": "Maya Carter 529 (Oregon College Savings Plan)",
+      "type": "529",
+      "balance_usd": 24310.77,
+      "managed": true,
+      "beneficiary": "Maya Carter"
+    },
+    {
+      "account_id": "APX-88345",
+      "title": "Carter Household Cash Reserve",
+      "type": "high_yield_savings",
+      "balance_usd": 45000.00,
+      "managed": false
+    }
+  ],
+  "pending_transfers": [
+    {
+      "description": "Rollover of Priya Carter's former-employer 401(k) into rollover IRA",
+      "status": "paperwork_in_progress",
+      "initiated": "2026-05-18",
+      "notes": "Balance not yet visible in custodian feed; will appear after transfer settles."
+    }
+  ]
+}

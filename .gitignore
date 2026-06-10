@@ -1,0 +1,14 @@
+node_modules/
+.runs/
+.env
+*.log
+.DS_Store
+
+# Runtime output written by the agent into source workspaces.
+# Eval runs use copies under .runs/; only .gitkeep placeholders are tracked.
+workspaces/*/logs/*
+workspaces/*/artifacts/*
+workspaces/*/memory/candidates/*
+!workspaces/*/logs/.gitkeep
+!workspaces/*/artifacts/.gitkeep
+!workspaces/*/memory/candidates/.gitkeep

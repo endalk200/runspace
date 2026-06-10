@@ -92,3 +92,73 @@ Canonical systems -> generated workspace -> agent work -> reviewed outputs -> ca
 ```
 
 The workspace is a materialized view for agent work. It can be rebuilt, snapshotted, diffed, archived, or discarded.
+
+## The Implementation
+
+This repository contains a working prototype of the experiment, built with [Bun](https://bun.sh), the [AI SDK v6](https://ai-sdk.dev) (`ToolLoopAgent`), and the OpenAI provider.
+
+```text
+src/
+  agent.ts        ToolLoopAgent wired to a workspace + skills
+  tools.ts        readFile, writeFile, listFiles, bash, skill (all sandboxed to the workspace)
+  workspace.ts    Workspace sandbox: path resolution that refuses escapes
+  skills.ts       SKILL.md loader (frontmatter name/description + body)
+  prompt.ts       System prompt with the skills index embedded
+  cli.ts          Run the agent against a workspace from the terminal
+skills/           Instruction packs the agent loads on demand via the skill tool
+  workspace-navigation/     Layout, manifest, source hierarchy, recency rules
+  answering-with-citations/ Grounding, [source: path:line] citations, conflicts
+  memory-management/        Candidate memory format: provenance, confidence, sensitivity
+  drafting-artifacts/       Artifact structure with source manifests
+  audit-logging/            Human-readable work log in logs/agent-log.md
+workspaces/
+  carter-household/         Simulated client workspace (wealth-management household)
+evals/
+  cases.ts        Five eval cases targeting planted facts in the workspace
+  checks.ts       Deterministic checks (regexes, file assertions, source integrity)
+  judge.ts        LLM-as-judge scoring (groundedness, correctness, instruction-following)
+  run.ts          Runner: pristine workspace copy per case, diff, score, report
+```
+
+Key design points:
+
+- The agent's system prompt only lists skill names and descriptions; full skill bodies are loaded on demand with the `skill` tool (progressive disclosure).
+- Every tool call is automatically appended to `logs/tool-calls.jsonl` inside the workspace, and the agent is instructed to keep a human-readable `logs/agent-log.md` — the workspace is the audit surface.
+- File tools are sandboxed: paths resolving outside the workspace are rejected, and `bash` runs with the workspace as its working directory.
+- The simulated workspace contains planted dynamics on purpose: a stale `client/profile.json` risk tolerance that a newer transcript supersedes, a stale durable memory, a contribution figure that evolved from "considering $1,000/month" to "committed $1,500/month", and a 401(k) balance that is genuinely absent — so evals can measure conflict handling and refusal to fabricate.
+
+## Getting Started
+
+```bash
+bun install
+cp .env.example .env   # add your OPENAI_API_KEY
+```
+
+Run the agent against the simulated workspace:
+
+```bash
+bun run agent -- "What is the household's current risk tolerance?"
+bun run agent -- --workspace workspaces/carter-household "Prepare a meeting prep brief for the June 24 check-in and save it in artifacts/."
+```
+
+Run the evals:
+
+```bash
+bun run eval                       # all cases (deterministic checks + LLM judge)
+bun run eval -- --case fact-529-contribution
+bun run eval -- --skip-judge       # deterministic checks only
+```
+
+Each eval case copies the pristine workspace into `.runs/<run-id>/<case>/workspace`, runs the agent, diffs the workspace to see what it wrote, runs deterministic checks, and scores the result with an LLM judge. A JSON report is written to `.runs/<run-id>/report.json`.
+
+The eval cases map to the experiment's hypotheses:
+
+| Case | Hypothesis tested |
+|---|---|
+| `fact-529-contribution` | Workspace as context: exact figures with line-level citations |
+| `conflict-risk-tolerance` | Source hierarchy + recency: stale JSON vs newer transcript |
+| `missing-helix-balance` | Refusing to fabricate what the workspace does not contain |
+| `artifact-meeting-prep` | Workspace as audit surface: sourced artifacts + work log |
+| `memory-extraction` | Workspace as memory: reviewable candidates with provenance |
+
+Configuration lives in `src/config.ts`; override models with `RUNSPACE_MODEL` and `RUNSPACE_JUDGE_MODEL` (defaults: `gpt-5.2`).
